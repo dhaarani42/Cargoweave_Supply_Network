@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a20">
+  <title>CARGOWEAVE: THE SUPPLY NETWORK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Cargoweave logistics puzzle game"></canvas>
+
+    <header id="hud" class="hud" hidden>
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">CW</span>
+        <div><strong>CARGOWEAVE</strong><small id="level-label">NETWORK // 01</small></div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><span>DELIVERED</span><strong id="progress-value">0 / 8</strong></div>
+        <div class="stat"><span>NETWORK CAPACITY</span><strong id="capacity-value">0 / 5</strong></div>
+        <div class="stat"><span>SHIFT CLOCK</span><strong id="timer-value">02:30</strong></div>
+        <div class="stat"><span>DISRUPTIONS</span><strong id="failure-value">0 / 6</strong></div>
+        <div class="stat inventory-stat"><span>YARD INVENTORY</span><strong id="inventory-value">—</strong></div>
+        <div class="stat score-stat"><span>NETWORK SCORE</span><strong id="score-value">0000</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="start-shift-button" class="primary-button start-shift-button" hidden>START SHIFT&nbsp; ▶</button>
+        <button id="remove-route-button" class="remove-route-button" hidden>REMOVE SELECTED LINE</button>
+        <button id="restart-button" class="icon-button" title="Restart level (R)" aria-label="Restart level">↻</button>
+        <button id="sound-button" class="icon-button" title="Toggle sound" aria-label="Toggle sound">◖))</button>
+        <button id="pause-button" class="pause-button"><span>Ⅱ</span> PAUSE <kbd>P</kbd></button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" class="overlay">
+      <section id="panel" class="panel" aria-live="polite"></section>
+    </div>
+    <footer id="game-footer" class="game-footer" hidden>
+      <span><i class="legend-dot factory-dot"></i> FACTORY <i class="legend-dot warehouse-dot"></i> WAREHOUSE</span>
+      <span id="control-hint">DRAG TO CONNECT · CLICK A LINE TO SELECT IT</span>
+      <span id="objective-hint">MATCH THE CARGO TO THE ORDER</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
